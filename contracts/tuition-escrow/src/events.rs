@@ -143,20 +143,14 @@ pub struct EscrowInitialized {
     pub initialized_at: u64,
 }
 
-/// The admin proposed a successor. The role has not moved yet.
+/// Part of an attested term was paid; the rest stays locked.
 #[contractevent]
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct AdminProposed {
+pub struct TermPartiallyReleased {
     #[topic]
-    pub admin: Address,
-    pub new_admin: Address,
-}
-
-/// The pending admin accepted; dispute resolution now belongs to `new_admin`.
-#[contractevent]
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct AdminChanged {
+    pub grant_id: u64,
     #[topic]
-    pub old_admin: Address,
-    pub new_admin: Address,
+    pub term_index: u32,
+    pub payout: Address,
+    pub amount: i128,
 }

@@ -160,3 +160,15 @@ pub struct AdminChanged {
     pub old_admin: Address,
     pub new_admin: Address,
 }
+
+/// Part of an attested term was paid; the rest stays locked.
+#[contractevent]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct TermPartiallyReleased {
+    #[topic]
+    pub grant_id: u64,
+    #[topic]
+    pub term_index: u32,
+    pub payout: Address,
+    pub amount: i128,
+}
